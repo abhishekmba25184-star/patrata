@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T10:45:30.055Z",
+ "updated": "2026-12-13T10:51:17.571Z",
  "sources": [
   {
    "name": "Groww",
@@ -651,13 +651,14 @@
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 429"
+   "error": "HTTP 422"
   },
   {
    "name": "NVIDIA",
    "ats": "workday",
-   "status": "ok",
-   "openings": 33
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Salesforce",
@@ -767,8 +768,9 @@
   {
    "name": "Applied Materials",
    "ats": "workday",
-   "status": "ok",
-   "openings": 40
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Micron",
@@ -822,8 +824,9 @@
   {
    "name": "BlackRock",
    "ats": "workday",
-   "status": "ok",
-   "openings": 41
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Nasdaq",
@@ -907,7 +910,7 @@
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 422"
+   "error": "HTTP 429"
   },
   {
    "name": "Deutsche Bank",
