@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T10:51:17.571Z",
+ "updated": "2026-12-13T10:56:51.095Z",
  "sources": [
   {
    "name": "Groww",
@@ -882,7 +882,7 @@
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 422"
+   "error": "HTTP 429"
   },
   {
    "name": "Lowe's",
