@@ -190,6 +190,20 @@ function mergeLive(late, p) {
   if (note) note.textContent = `${fresh.length} more openings from job sites were just added.`;
 }
 
+// One row per rule: the verdict, the rule, the words of the post it came from,
+// and whether the post states it or Patrata inferred it.
+function checkList(r, animate) {
+  const rows = r.checks.map((c, n) => el("li", { class: c.state, style: animate ? `--n:${n}` : null },
+    el("span", { class: "tick", "aria-label": c.state }), el("b", {}, c.name),
+    el("span", { class: "why" }, c.detail,
+      c.quote && el("span", { class: "evidence" },
+        el("span", { class: c.sure ? "how sure" : "how guess" }, c.sure ? "Stated in the post" : "Inferred, check the post"),
+        el("span", { class: "said" }, `“${c.quote}”`)))));
+  const note = r.verdict === "eligible" && r.inferred &&
+    el("li", { class: "note" }, el("span", {}), el("span", { class: "why" }, "Part of this verdict is inferred from the job title, not stated in the post. Read the post before you apply."));
+  return el("ul", { class: "checks" }, rows, note);
+}
+
 const VERDICT = { eligible: "Eligible", check: "Check criteria", no: "Not eligible yet" };
 
 function jobCard(r) {
@@ -202,7 +216,7 @@ function jobCard(r) {
       el("div", {}, el("span", { class: `stamp ${r.verdict}` }, VERDICT[r.verdict]), el("div", { class: "ring", role: "img", "aria-label": `${r.score}% fit`, "data-p": r.score }, el("span", {}, `${r.score}%`)))),
     el("div", { class: "chips" }, r.matched.map(s => el("span", { class: "chip have" }, `✓ ${s}`)), r.missing.slice(0, 6).map(s => el("span", { class: "chip miss" }, `Not on resume: ${s}`))),
     el("details", {}, el("summary", {}, "Eligibility check and job summary"),
-      el("ul", { class: "checks" }, r.checks.map(c => el("li", { class: c.state }, el("span", { class: "tick", "aria-label": c.state }), el("b", {}, c.name), el("span", {}, c.detail)))),
+      checkList(r),
       j.summary && el("p", {}, j.summary.length >= 320 ? `${j.summary}…` : j.summary)),
     el("div", { class: "actions" },
       state.sample ? el("span", { class: "stamp check" }, "Example only") : el("a", { class: "btn small", href: safeUrl(j.url), target: "_blank", rel: "noopener nofollow" }, "Apply on source site"),
@@ -298,10 +312,10 @@ $("#postcheck").addEventListener("click", () => {
   $("#postout").replaceChildren(el("div", { class: "slip in" },
     el("header", {}, el("div", {}, el("h2", {}, title), el("p", {}, job.cities.length ? job.cities.join(", ") : "Location not stated")), el("span", { class: `stamp ${r.verdict}` }, VERD[r.verdict])),
     el("div", { class: "body" },
-      el("ul", { class: "checks" }, r.checks.map((c, n) => el("li", { class: c.state, style: `--n:${n}` }, el("span", { class: "tick", "aria-label": c.state }), el("b", {}, c.name), el("span", {}, c.detail)))),
+      checkList(r, true),
       el("div", { class: "chips", style: "margin-top:14px" }, r.matched.map(s => el("span", { class: "chip have" }, `✓ ${s}`)), r.missing.slice(0, 8).map(s => el("span", { class: "chip miss" }, `Not on resume: ${s}`))),
       emailApply(text, title),
-      links.length && el("div", { class: "postlinks" }, el("h3", {}, "Links in the post"), el("ul", {}, links.map(u => el("li", {}, el("a", { href: safeUrl(u), target: "_blank", rel: "noopener nofollow" }, u))))),
+      links.length > 0 && el("div", { class: "postlinks" }, el("h3", {}, "Links in the post"), el("ul", {}, links.map(u => el("li", {}, el("a", { href: safeUrl(u), target: "_blank", rel: "noopener nofollow" }, u))))),
       el("p", { class: "actions", style: "margin-top:16px" }, el("button", { type: "button", class: "btn alt small", onclick: () => { selectTab("improve"); $("#jd").value = text; $("#jd").dispatchEvent(new Event("input")); } }, "Tailor my resume to this post")))));
 });
 
@@ -338,7 +352,7 @@ function emailApply(text, title) {
   return el("div", { class: "mailapply" },
     el("h3", {}, "This post asks you to apply by email"),
     el("p", {}, "Send to: ", el("b", {}, to), emails.length > 1 ? ` (also mentioned: ${emails.slice(1).join(", ")})` : ""),
-    asked.length && el("p", {}, `The recruiter asked for: ${asked.map(([, l]) => l.toLowerCase()).join(", ")}. These are in the draft below; fill in the parts in brackets.`),
+    asked.length > 0 && el("p", {}, `The recruiter asked for: ${asked.map(([, l]) => l.toLowerCase()).join(", ")}. These are in the draft below; fill in the parts in brackets.`),
     free && el("p", { class: "warnline" }, "Careful: this is a personal email address, not a company one. Check the recruiter's profile, and never pay any fee to apply."),
     el("label", { class: "f", for: "maildraft", style: "margin-top:10px" }, "Draft email"),
     el("textarea", { id: "maildraft" }, body),

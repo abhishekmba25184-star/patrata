@@ -551,3 +551,12 @@ ul.gap li::before{content:"!";position:absolute;left:4px;color:var(--brick);font
 @media(max-width:600px){.navtools summary{font-size:.88rem}.navtools div{position:fixed;left:12px;right:12px;top:var(--navbottom,96px);min-width:0}}
 @media(max-width:560px){.prep-switch{display:grid;width:100%}.prep-switch button{text-align:left}}
 .selfcheck{list-style:none;padding:0;display:grid;gap:8px}.selfcheck label{background:#fff;border:1px solid var(--line);padding:10px 12px}
+
+/* Where each rule came from */
+.checks .why{display:flex;flex-direction:column;gap:6px}
+.checks .evidence{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font-size:.84rem}
+.checks .how{font-weight:700;font-size:.74rem;padding:2px 7px;border:1px solid currentColor;white-space:nowrap}
+.checks .how.sure{color:#1d5c3a}
+.checks .how.guess{color:#8a4b00}
+.checks .said{color:#2b3b63}
+.checks li.note{grid-template-columns:26px 1fr;color:#8a4b00;font-weight:600;font-size:.88rem}
