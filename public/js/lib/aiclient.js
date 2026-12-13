@@ -46,7 +46,7 @@ export async function callAi(task, { text = "", profile = {}, job = "", ...rest 
 // Fills the [Your name] style placeholders on the device, so personal details never leave it.
 export function personalise(s, profile = {}) {
   return String(s || "")
-    .replace(/\[(your )?name\]/gi, profile.name || "[Your name]")
+    .replace(/\[your name\]/gi, profile.name || "[Your name]")
     .replace(/\[(your )?email\]/gi, profile.email || "[Your email]")
     .replace(/\[(your )?phone( number)?\]/gi, profile.phone || "[Your phone]");
 }

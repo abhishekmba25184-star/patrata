@@ -12,12 +12,19 @@ Return JSON only:
 {"summary":"2 to 3 sentence profile summary","rewrites":[{"index":0,"improved":"...","why":"one short reason"}],"advice":["up to 5 specific next steps, including skills to learn that the job asks for"]}`;
 
 // Lets the page show the AI section only when it can work.
-export function onRequestGet({ env }) {
-  return json({ enabled: Boolean(env.GEMINI_API_KEY) });
+// The site owner switches AI on or off with "ai" in site.config.json, published as /flags.json.
+async function aiSwitchedOn(env, request) {
+  if (!env.GEMINI_API_KEY) return false;
+  try { const r = await env.ASSETS.fetch(new URL("/flags.json", request.url)); if (r.ok) return (await r.json()).ai !== false; } catch {}
+  return true;
+}
+
+export async function onRequestGet({ env, request }) {
+  return json({ enabled: await aiSwitchedOn(env, request) });
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
-  if (!env.GEMINI_API_KEY) return json({ error: "AI rewrite is not switched on yet. Your score and tips above still work." }, 503);
+  if (!(await aiSwitchedOn(env, request))) return json({ error: "AI rewrite is not switched on yet. Your score and tips above still work." }, 503);
   const origin = request.headers.get("origin");
   if (origin && origin !== new URL(request.url).origin) return json({ error: "Request blocked." }, 403);
   const raw = await request.text();

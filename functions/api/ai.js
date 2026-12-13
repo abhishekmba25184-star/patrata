@@ -170,12 +170,19 @@ async function callGemini(env, system, prompt) {
   catch { throw Object.assign(new Error("The AI reply was incomplete. Try again."), { status: 502 }); }
 }
 
-export function onRequestGet({ env }) {
-  return json({ enabled: Boolean(env.GEMINI_API_KEY) });
+// The site owner switches AI on or off with "ai" in site.config.json, published as /flags.json.
+async function aiSwitchedOn(env, request) {
+  if (!env.GEMINI_API_KEY) return false;
+  try { const r = await env.ASSETS.fetch(new URL("/flags.json", request.url)); if (r.ok) return (await r.json()).ai !== false; } catch {}
+  return true;
+}
+
+export async function onRequestGet({ env, request }) {
+  return json({ enabled: await aiSwitchedOn(env, request) });
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
-  if (!env.GEMINI_API_KEY) return json({ error: "The AI tools are not switched on yet." }, 503);
+  if (!(await aiSwitchedOn(env, request))) return json({ error: "The AI tools are not switched on yet." }, 503);
   const origin = request.headers.get("origin");
   if (origin && origin !== new URL(request.url).origin) return json({ error: "Request blocked." }, 403);
   const raw = await request.text();

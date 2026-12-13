@@ -3,5 +3,6 @@
   "url": "https://patrata.pages.dev",
   "email": "hello@example.com",
   "owner": "Patrata",
-  "googleVerification": ""
+  "googleVerification": "",
+  "ai": false
 }

@@ -5,6 +5,7 @@ import { checkEligibility, normaliseJob } from "../public/js/lib/match.js";
 
 const root = new URL("../", import.meta.url);
 const cfg = JSON.parse(await readFile(new URL("site.config.json", root)));
+const AI = cfg.ai !== false;
 const data = JSON.parse(await readFile(new URL("public/data/jobs.json", root)));
 const home = await readFile(new URL("scripts/home.html", root), "utf8");
 const BASE = cfg.url.replace(/\/$/, "");
@@ -44,7 +45,7 @@ ${schema.map(ld).join("\n")}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="/"><span class="mark" aria-hidden="true"></span>${esc(cfg.name)}</a>
-<nav aria-label="Main"><a href="/#start">Match my resume</a><a href="/jobs/">Jobs by role</a><a href="/companies/">Companies</a><details class="navtools"><summary>Free tools</summary><div><a href="/resume-builder/">Resume builder</a><a href="/resume-checker/">ATS score checker</a><a href="/cover-letter-generator/">Cover letter and HR email</a><a href="/mock-interview/">AI mock interview</a></div></details>${cfg.community ? '<a href="/community/">Community posts</a>' : ""}<a href="/guides/">Guides</a><a href="/#saved" id="navsaved" hidden>Saved jobs <b id="navcount"></b></a></nav>
+<nav aria-label="Main"><a href="/#start">Match my resume</a><a href="/jobs/">Jobs by role</a><a href="/companies/">Companies</a><details class="navtools"><summary>Free tools</summary><div><a href="/resume-builder/">Resume builder</a><a href="/resume-checker/">ATS score checker</a><a href="/cover-letter-generator/">Cover letter and HR email</a><a href="/mock-interview/">${AI ? "AI mock interview" : "Mock interview practice"}</a></div></details>${cfg.community ? '<a href="/community/">Community posts</a>' : ""}<a href="/guides/">Guides</a><a href="/#saved" id="navsaved" hidden>Saved jobs <b id="navcount"></b></a></nav>
 </div></header>
 <main id="main">
 ${body}
@@ -53,7 +54,7 @@ ${body}
 <div class="cols">
 <div><h2>${esc(cfg.name)}</h2><p>Resume-based job matching for students and freshers across India. Applications happen on the employer's or job site's own page.</p></div>
 <div><h2>Jobs by role</h2><ul>${Object.values(ROLE_PAGES).slice(0, 6).map(r => `<li><a href="/jobs/${r.slug}-jobs/">${esc(r.slug.replace(/-/g, " "))} jobs</a></li>`).join("")}</ul></div>
-<div><h2>Free tools</h2><ul><li><a href="/resume-builder/">Resume builder</a></li><li><a href="/resume-checker/">ATS score checker</a></li><li><a href="/cover-letter-generator/">Cover letter and HR email</a></li><li><a href="/mock-interview/">AI mock interview</a></li></ul></div>
+<div><h2>Free tools</h2><ul><li><a href="/resume-builder/">Resume builder</a></li><li><a href="/resume-checker/">ATS score checker</a></li><li><a href="/cover-letter-generator/">Cover letter and HR email</a></li><li><a href="/mock-interview/">${AI ? "AI mock interview" : "Mock interview practice"}</a></li></ul></div>
 <div><h2>Guides</h2><ul>${GUIDES.map(g => `<li><a href="/guides/${g.slug}/">${esc(g.title.split(":")[0])}</a></li>`).join("")}</ul></div>
 <div><h2>About</h2><ul><li><a href="/about/">About us</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms of use</a></li>${/example\.com$/.test(cfg.email) ? "" : `<li><a href="mailto:${esc(cfg.email)}">Contact</a></li>`}</ul></div>
 </div>
@@ -258,6 +259,8 @@ await write("/jobs/", {
   body: `<div class="wrap article">${trail([["Jobs by role", "/jobs/"]])}<h1>Fresher jobs by role</h1><p>Pick a role to see who is eligible, what to show on your resume and which openings are listed now.</p><ul>${hub.map(([r, p, n]) => `<li><a href="${p}">${esc(r)} jobs</a>${n ? `: ${n} listed` : ""}</li>`).join("")}</ul>${cta}</div>`
 });
 
+await writeFile(new URL("public/flags.json", root), JSON.stringify({ ai: cfg.ai !== false }));
+
 // Company pages
 const careersPage = jobs => {
   for (const j of jobs) {
@@ -384,28 +387,30 @@ ${ATS_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}
 const TOOL_PAGES = [
   { path: "/resume-builder/", tool: "builder", name: "Resume builder",
     title: `Free resume builder for freshers and MBA students, ATS friendly | ${cfg.name}`,
-    desc: "Build a one-page, ATS-friendly resume in minutes. Start from your old resume, pick a template, improve points with AI, check your ATS score live and download PDF or Word. Free.",
+    desc: `Build a one-page, ATS-friendly resume in minutes. Start from your old resume, pick a template${AI ? ", improve points with AI" : ""}, check your ATS score live and download PDF or Word. Free.`,
     h1: "Free resume builder", lead: "Start from your current resume or a blank page. Edit clean sections, pick a template that tracking software reads correctly, watch the ATS score and the one-page check as you type, and download PDF or Word.",
     jobOptional: true,
-    faq: [["Is the resume builder free?", "Yes. Building, downloading PDF and Word files, and the ATS score are all free. The AI rewrite buttons are free too, within a daily limit."],
+    faq: [["Is the resume builder free?", AI ? "Yes. Building, downloading PDF and Word files, and the ATS score are all free. The AI rewrite buttons are free too, within a daily limit." : "Yes. Building, downloading PDF and Word files, and the live ATS score are all free."],
       ["Are these templates ATS friendly?", "Yes. All three use one column, standard headings and real text, which applicant tracking software reads in the right order. They avoid tables, icons and text boxes."],
       ["Where is my resume saved?", "Only in this browser on this device, so you can come back and continue. It is not uploaded to our server."],
       ["How do I save it as a PDF?", "Select Download PDF, then choose Save as PDF in the print window. The text stays selectable, which matters for ATS software."]] },
   { path: "/cover-letter-generator/", tool: "kit", name: "Cover letter and HR email writer",
-    title: `Free AI cover letter, HR email and referral message writer | ${cfg.name}`,
-    desc: "Write a cover letter, an email to HR, a LinkedIn note and a referral request for any job, from your own resume. Built for freshers and MBA students in India. Free.",
+    title: `Free ${AI ? "AI " : ""}cover letter, HR email and referral message writer | ${cfg.name}`,
+    desc: "Get a cover letter, an email to HR, a LinkedIn note and a referral request for any job, filled in from your own resume, plus alumni search links. Built for freshers and MBA students in India. Free.",
     h1: "Cover letter, HR email and referral writer", lead: "Add your resume and the job. Get a cover letter, an email to HR you can open in your mail app, LinkedIn notes for recruiters, a referral request with alumni search links, and a follow-up email. Everything is editable.",
-    faq: [["Will the AI make things up?", "It is told to use only what your resume says. Where a number would help but is missing, it leaves a gap in [brackets] for you to fill in, and any figure that is not in your resume or the job post is replaced with a gap."],
-      ["Is my name or phone number sent to the AI?", "No. Your name, email, phone number and links are removed in your browser first, and put back into the letter on your device."],
+    faq: [...(AI ? [["Will the AI make things up?", "It is told to use only what your resume says. Where a number would help but is missing, it leaves a gap in [brackets] for you to fill in, and any figure that is not in your resume or the job post is replaced with a gap."],
+      ["Is my name or phone number sent to the AI?", "No. Your name, email, phone number and links are removed in your browser first, and put back into the letter on your device."]]
+      : [["Is my resume uploaded?", "No. The texts are filled in inside your browser from your resume and the job, so nothing is sent to our server."],
+      ["Can I send these texts as they are?", "Use them as a strong starting point. Replace everything in [brackets] with your own details and words, so each letter sounds like you."]]),
       ["How does the referral finder work?", "It opens LinkedIn and Google searches for people at the company, starting with alumni of your college, and writes a short, polite referral request you can copy."],
       ["Can I send the email directly?", "Select Open in my email app to start the email with the subject and text filled in. Attach your resume there yourself."]] },
-  { path: "/mock-interview/", tool: "interview", name: "AI mock interview",
-    title: `Free AI mock interview for placements, with scores and feedback | ${cfg.name}`,
-    desc: "Practise a mock interview built from your resume and the job. Answer by typing or speaking, and get a score, what worked, what was missing and a stronger answer for every question. Free.",
-    h1: "AI mock interview", lead: "An AI interviewer asks questions built from the job and your own resume, like a real panel would. Answer by typing or speaking. After each answer you get a score out of 10, what worked, what was missing and a stronger model answer.",
+  { path: "/mock-interview/", tool: "interview", name: AI ? "AI mock interview" : "Mock interview practice",
+    title: AI ? `Free AI mock interview for placements, with scores and feedback | ${cfg.name}` : `Free mock interview practice for placements, from your resume and the job | ${cfg.name}`,
+    desc: AI ? "Practise a mock interview built from your resume and the job. Answer by typing or speaking, and get a score, what worked, what was missing and a stronger answer for every question. Free." : "Practise interview questions built from your resume and the job you want, including HR, role and case questions. Answer by typing or speaking, check each answer and track your progress. Free.",
+    h1: AI ? "AI mock interview" : "Mock interview practice", lead: AI ? "An AI interviewer asks questions built from the job and your own resume, like a real panel would. Answer by typing or speaking. After each answer you get a score out of 10, what worked, what was missing and a stronger model answer." : "Practise the questions a panel is likely to ask for this job, built from the job post and your own resume. Answer by typing or speaking, then check your answer against what a strong one covers.",
     faq: [["Can I answer by speaking?", "Yes, in Chrome and Edge on a computer or Android phone. Select Answer by speaking and allow the microphone; your words appear in the answer box, and you can correct them before submitting."],
       ["What kinds of interviews can I practise?", "Mixed, HR and behavioural, role and technical, a resume deep-dive, or case and guesstimate questions, at fresher, experienced or internship level."],
-      ["How is my answer scored?", "On structure, relevance to the question, specific evidence and clarity, from 0 to 10. A stronger answer is written only from facts in your resume and your answer."],
+      AI ? ["How is my answer scored?", "On structure, relevance to the question, specific evidence and clarity, from 0 to 10. A stronger answer is written only from facts in your resume and your answer."] : ["How do I know if my answer was good?", "After each answer you see the points a strong answer covers. Tick the ones you really covered, and your practice report shows where to improve."],
       ["Are my answers saved?", "Only your recent scores are kept in this browser so you can track progress. Answers are not stored on our server."]] }
 ];
 for (const t of TOOL_PAGES) {
@@ -448,7 +453,7 @@ ${t.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}
 }
 
 await write("/about/", { title: `About ${cfg.name}`, desc: `Why ${cfg.name} was built for students and freshers in India.`,
-  body: `<div class="wrap article"><h1>About ${esc(cfg.name)}</h1><p>Students often apply to openings they are not eligible for and miss the ones they are. ${esc(cfg.name)} reads your resume, compares it with the conditions written in each job post and shows the result openly, so you can spend your effort where it counts.</p><h2>How we work</h2><ul><li>Every listing links to its source, where you apply.</li><li>We do not charge students to apply.</li><li>The AI is instructed never to invent experience, and you approve each change.</li></ul><h2>Contact</h2><p>${mail}</p></div>` });
+  body: `<div class="wrap article"><h1>About ${esc(cfg.name)}</h1><p>Students often apply to openings they are not eligible for and miss the ones they are. ${esc(cfg.name)} reads your resume, compares it with the conditions written in each job post and shows the result openly, so you can spend your effort where it counts.</p><h2>How we work</h2><ul><li>Every listing links to its source, where you apply.</li><li>We do not charge students to apply.</li><li>${AI ? "The AI is instructed never to invent experience, and you approve each change." : "Your resume is read on your own device, not stored on our server."}</li></ul><h2>Contact</h2><p>${mail}</p></div>` });
 
 await write("/privacy/", { title: `Privacy notice | ${cfg.name}`, desc: "What happens to your resume and personal data.",
   body: `<div class="wrap article"><h1>Privacy notice</h1><p>This notice explains what ${esc(cfg.owner)} does with your information. Contact: ${mail}.</p>

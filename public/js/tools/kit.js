@@ -2,6 +2,7 @@
 import { el, copyText, downloadBlob } from "../lib/dom.js";
 import { callAi, consentBox, personalise, aiEnabled } from "../lib/aiclient.js";
 import { loadScript } from "../reader.js";
+import { templateKit } from "./templates.js";
 
 const COLLEGE = /\b(IIM|IIT|NIT|IIIT|XLRI|ISB|FMS|MDI|SPJIMR|NMIMS|SIBM|IMT|TAPMI|JBIMS|IIFT|Institute|University|College|School of)\b/;
 
@@ -48,19 +49,21 @@ export function mountKit(root, getCtx) {
   const go = el("button", { type: "button", class: "btn" }, "Write my application kit");
   const msg = el("p", { class: "status", role: "status" });
   const result = el("div", { class: "kit-out" });
-  const off = el("p", { class: "warnline", hidden: true }, "The AI writer is switched off on this site right now. The referral search links below still work.");
+  let aiOn = true;
+  const consent = consentBox();
 
   const form = el("div", { class: "tool-form" },
     el("div", { class: "grid3" },
       el("label", { class: "f" }, "Address the letter to", recipient),
       el("label", { class: "f" }, "Your college, for alumni search", college),
       el("label", { class: "f" }, "Tone", tone)),
-    consentBox(), el("div", { class: "row" }, go), msg, off);
+    consent, el("div", { class: "row" }, go), msg);
   root.replaceChildren(el("div", { class: "tool kit" },
-    el("div", { class: "tool-head" }, el("h3", {}, "Application kit"), el("p", {}, "A cover letter, an email to HR, LinkedIn notes and a referral request, written for this job from your resume. Edit anything before you send it.")),
+    el("div", { class: "tool-head" }, el("h3", {}, "Application kit"), el("p", { class: "kit-intro" }, "A cover letter, an email to HR, LinkedIn notes and a referral request, written for this job from your resume. Edit anything before you send it.")),
     form, result));
 
-  aiEnabled().then(on => { if (!on) { off.hidden = false; go.disabled = true; } });
+  // Without the AI, the kit is filled from ready-made templates on the device.
+  aiEnabled().then(on => { aiOn = on; if (!on) { root.querySelector(".kit-intro").textContent = "A cover letter, an email to HR, LinkedIn notes, a referral request and alumni search links, filled in for this job from your resume. Make each one your own before sending.";  consent.hidden = true; go.textContent = "Fill in my application kit"; } });
   const refreshCollege = () => { const c = getCtx(); if (c?.text && !college.value) college.value = guessCollege(c.text); };
   refreshCollege();
 
@@ -68,6 +71,12 @@ export function mountKit(root, getCtx) {
     const c = getCtx();
     if (!c?.text) return (msg.textContent = "Add your resume first.");
     if (!c.job?.text || c.job.text.length < 40) return (msg.textContent = "Add the job: its title, company and description.");
+    if (!aiOn) {
+      out = templateKit(c, { recipient: recipient.value, college: college.value, tone: tone.value });
+      render(c);
+      msg.textContent = "Filled in with your details. Replace everything in [brackets] with your own words before sending.";
+      return;
+    }
     go.disabled = true; msg.textContent = "Writing your kit. This takes about 20 seconds.";
     try {
       out = await callAi("kit", { text: c.text, profile: c.profile, job: c.job.text, tone: tone.value, recipient: recipient.value, college: college.value });

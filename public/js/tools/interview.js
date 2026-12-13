@@ -1,6 +1,7 @@
 // AI mock interview: questions from the job and resume, typed or spoken answers, a score and a better answer for each.
 import { el, store, downloadBlob } from "../lib/dom.js";
 import { callAi, consentBox, personalise, aiEnabled } from "../lib/aiclient.js";
+import { templateQuestions } from "./templates.js";
 
 const HISTORY = "patrata:interviews";
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -25,23 +26,35 @@ export function mountInterview(root, getCtx) {
   const start = el("button", { type: "button", class: "btn" }, "Start the interview");
   const msg = el("p", { class: "status", role: "status" });
   const stage = el("div", { class: "iv-stage" });
-  const off = el("p", { class: "warnline", hidden: true }, "The AI interviewer is switched off on this site right now.");
+  let aiOn = true;
+  const consent = consentBox();
   const hist = el("div", { class: "iv-history" });
 
   const setup = el("div", { class: "tool-form" },
     el("div", { class: "grid3" }, el("label", { class: "f" }, "Interview type", style), el("label", { class: "f" }, "Level", level), el("label", { class: "f" }, "Length", count)),
     canSpeak && el("label", { class: "consent" }, voice, el("span", {}, "Read each question aloud, like a real interviewer")),
-    consentBox(), el("div", { class: "row" }, start), msg, off, hist);
+    consent, el("div", { class: "row" }, start), msg, hist);
   root.replaceChildren(el("div", { class: "tool interview" },
     el("div", { class: "tool-head" }, el("h3", {}, "Mock interview"), el("p", {}, `An AI interviewer asks questions built from this job and your resume. Answer by typing${Speech ? " or speaking" : ""}, and get a score, what worked, what was missing and a stronger answer after each one.`)),
     setup, stage));
-  aiEnabled().then(on => { if (!on) { off.hidden = false; start.disabled = true; } });
+  // Without the AI: questions from the job, resume and a question bank, and a self-check after each answer.
+  aiEnabled().then(on => {
+    aiOn = on;
+    if (on) return;
+    consent.hidden = true;
+    root.querySelector(".tool-head p").textContent = `Practise with interview questions built from this job and your resume. Answer by typing${Speech ? " or speaking" : ""}, then check your answer against what a strong answer covers.`;
+  });
   showHistory();
 
   start.addEventListener("click", async () => {
     const c = getCtx();
     if (!c?.text) return (msg.textContent = "Add your resume first.");
     if (!c.job?.text || c.job.text.length < 40) return (msg.textContent = "Add the job: its title, company and description.");
+    if (!aiOn) {
+      qs = templateQuestions(c, { style: style.value, count: +count.value }); idx = 0; results = [];
+      jobLabel = [c.job.title, c.job.company].filter(Boolean).join(" at ") || "this job";
+      msg.textContent = ""; setup.hidden = true; ask(); return;
+    }
     start.disabled = true; msg.textContent = "Preparing your interviewer. This takes about 15 seconds.";
     try {
       const d = await callAi("questions", { text: c.text, profile: c.profile, job: c.job.text, style: style.value, level: level.value, count: +count.value });
@@ -98,6 +111,13 @@ export function mountInterview(root, getCtx) {
 
     submit.addEventListener("click", async () => {
       stopListening();
+      if (!aiOn) {
+        if (answer.value.trim().split(/\s+/).filter(Boolean).length < 8) { status.textContent = "Write or say a fuller answer first, at least a couple of sentences."; return; }
+        clearInterval(timer);
+        selfCheck(q, answer.value, feedback);
+        submit.hidden = true; skip.hidden = true; answer.readOnly = true; if (mic) mic.hidden = true;
+        return;
+      }
       const c = getCtx();
       submit.disabled = true; status.textContent = "Your interviewer is reviewing the answer…";
       try {
@@ -130,6 +150,25 @@ export function mountInterview(root, getCtx) {
     if (idx < qs.length) ask(); else finish();
   }
 
+  function selfCheck(q, text, box) {
+    const boxes = q.lookFor.map(x => el("input", { type: "checkbox" }));
+    const done = el("button", { type: "button", class: "btn" }, idx === qs.length - 1 ? "See my practice report" : "Next question");
+    done.addEventListener("click", () => {
+      const hit = boxes.filter(b => b.checked).length;
+      const score = Math.round((hit / Math.max(1, boxes.length)) * 10);
+      results[idx] = { q: q.q, kind: q.kind, answer: text, secs, score, self: true,
+        strengths: q.lookFor.filter((_, i) => boxes[i].checked), gaps: q.lookFor.filter((_, i) => !boxes[i].checked), better: "", tip: "" };
+      next();
+    });
+    box.replaceChildren(el("div", { class: "iv-fb" },
+      el("div", { class: "iv-fb-head" }, el("div", {}, el("b", {}, "Check your own answer"), el("p", {}, `${q.why}. Tick each point your answer really covered.`))),
+      el("ul", { class: "selfcheck" }, q.lookFor.map((x, i) => el("li", {}, el("label", { class: "consent" }, boxes[i], el("span", {}, x))))),
+      el("p", { class: "hint" }, `You took ${fmtTime(secs)}. Most answers work best between one and two minutes.`),
+      el("div", { class: "row" }, done, el("button", { type: "button", class: "btn alt", onclick: () => ask() }, "Try this question again"))));
+    done.focus({ preventScroll: true });
+    box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+  }
+
   function showFeedback(r, box, retry, goNext) {
     box.replaceChildren(el("div", { class: `iv-fb ${band(r.score)}` },
       el("div", { class: "iv-fb-head" }, scoreRing(r.score), el("div", {}, el("b", {}, BAND[band(r.score)]), el("p", {}, r.tip))),
@@ -157,7 +196,7 @@ export function mountInterview(root, getCtx) {
     }
     stage.replaceChildren(el("div", { class: "iv-report" },
       el("div", { class: "iv-report-head" }, scoreRing(Math.round(avg), "big"),
-        el("div", {}, el("h4", {}, `Interview report: ${avg} out of 10`), el("p", {}, done.length ? `${BAND[band(avg)]} overall across ${done.length} answered question${done.length === 1 ? "" : "s"} for ${jobLabel}.` : "No questions were answered."))),
+        el("div", {}, el("h4", {}, `${aiOn ? "Interview report" : "Practice report, from your own checks"}: ${avg} out of 10`), el("p", {}, done.length ? `${BAND[band(avg)]} overall across ${done.length} answered question${done.length === 1 ? "" : "s"} for ${jobLabel}.` : "No questions were answered."))),
       el("ol", { class: "iv-rows" }, results.map((r, i) => el("li", {},
         el("span", { class: "t" }, r?.q || qs[i].q),
         el("span", { class: "k" }, r?.kind || qs[i].kind),

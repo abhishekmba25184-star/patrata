@@ -550,3 +550,4 @@ ul.gap li::before{content:"!";position:absolute;left:4px;color:var(--brick);font
 .navtools summary{font-size:.95rem;padding:6px 0;line-height:inherit;color:var(--ink)}
 @media(max-width:600px){.navtools summary{font-size:.88rem}.navtools div{position:fixed;left:12px;right:12px;top:var(--navbottom,96px);min-width:0}}
 @media(max-width:560px){.prep-switch{display:grid;width:100%}.prep-switch button{text-align:left}}
+.selfcheck{list-style:none;padding:0;display:grid;gap:8px}.selfcheck label{background:#fff;border:1px solid var(--line);padding:10px 12px}
