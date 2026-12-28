@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T10:06:32.792Z",
+ "updated": "2026-12-28T07:20:38.862Z",
  "sources": [
   {
    "name": "Groww",
@@ -11,7 +11,7 @@
    "name": "Razorpay",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 17
+   "openings": 18
   },
   {
    "name": "InMobi",
@@ -47,7 +47,7 @@
    "name": "Databricks",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 47
+   "openings": 46
   },
   {
    "name": "Cloudflare",
@@ -83,13 +83,13 @@
    "name": "Elastic",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 9
+   "openings": 8
   },
   {
    "name": "GitLab",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 19
+   "openings": 18
   },
   {
    "name": "Samsara",
@@ -101,7 +101,7 @@
    "name": "Druva",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 6
+   "openings": 7
   },
   {
    "name": "Observe.AI",
@@ -161,7 +161,7 @@
    "name": "Zscaler",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 74
+   "openings": 73
   },
   {
    "name": "Celonis",
@@ -173,13 +173,13 @@
    "name": "Glean",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 13
+   "openings": 12
   },
   {
    "name": "Meesho",
    "ats": "lever",
    "status": "ok",
-   "openings": 63
+   "openings": 60
   },
   {
    "name": "CRED",
@@ -191,7 +191,7 @@
    "name": "Paytm",
    "ats": "lever",
    "status": "ok",
-   "openings": 184
+   "openings": 183
   },
   {
    "name": "Hevo Data",
@@ -324,7 +324,7 @@
    "name": "Experian",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 34
+   "openings": 35
   },
   {
    "name": "IKEA",
@@ -360,7 +360,7 @@
    "name": "Avery Dennison",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 24
+   "openings": 23
   },
   {
    "name": "Wolters Kluwer",
@@ -396,7 +396,7 @@
    "name": "Swiggy",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 121
+   "openings": 120
   },
   {
    "name": "Upstox",
@@ -456,7 +456,7 @@
    "name": "HighRadius",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 31
+   "openings": 30
   },
   {
    "name": "Tekion",
@@ -518,7 +518,7 @@
    "name": "New Relic",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 4
+   "openings": 5
   },
   {
    "name": "Snowflake",
@@ -536,7 +536,7 @@
    "name": "Pure Storage",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 64
+   "openings": 63
   },
   {
    "name": "Notion",
@@ -597,7 +597,7 @@
    "name": "Continental",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 16
+   "openings": 15
   },
   {
    "name": "Scale AI",
@@ -695,7 +695,7 @@
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 422"
+   "error": "HTTP 429"
   },
   {
    "name": "Intel",
@@ -756,8 +756,9 @@
   {
    "name": "Chevron",
    "ats": "workday",
-   "status": "ok",
-   "openings": 17
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "AstraZeneca",
@@ -783,8 +784,9 @@
   {
    "name": "Analog Devices",
    "ats": "workday",
-   "status": "ok",
-   "openings": 37
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "NXP",
