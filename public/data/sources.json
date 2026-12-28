@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T07:20:38.862Z",
+ "updated": "2026-12-28T20:18:22.762Z",
  "sources": [
   {
    "name": "Groww",
@@ -11,7 +11,7 @@
    "name": "Razorpay",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 18
+   "openings": 22
   },
   {
    "name": "InMobi",
@@ -65,7 +65,7 @@
    "name": "Okta",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 89
+   "openings": 88
   },
   {
    "name": "Twilio",
@@ -101,7 +101,7 @@
    "name": "Druva",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 7
+   "openings": 8
   },
   {
    "name": "Observe.AI",
@@ -161,7 +161,7 @@
    "name": "Zscaler",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 73
+   "openings": 71
   },
   {
    "name": "Celonis",
@@ -179,7 +179,7 @@
    "name": "Meesho",
    "ats": "lever",
    "status": "ok",
-   "openings": 60
+   "openings": 63
   },
   {
    "name": "CRED",
@@ -190,8 +190,9 @@
   {
    "name": "Paytm",
    "ats": "lever",
-   "status": "ok",
-   "openings": 183
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 404"
   },
   {
    "name": "Hevo Data",
@@ -227,7 +228,7 @@
    "name": "Mindtickle",
    "ats": "lever",
    "status": "ok",
-   "openings": 16
+   "openings": 15
   },
   {
    "name": "Fi Money",
@@ -246,7 +247,7 @@
    "name": "Sarvam AI",
    "ats": "ashby",
    "status": "ok",
-   "openings": 46
+   "openings": 49
   },
   {
    "name": "Perplexity",
@@ -324,7 +325,7 @@
    "name": "Experian",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 35
+   "openings": 40
   },
   {
    "name": "IKEA",
@@ -342,7 +343,7 @@
    "name": "NielsenIQ",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 69
+   "openings": 67
   },
   {
    "name": "Equinix",
@@ -360,7 +361,7 @@
    "name": "Avery Dennison",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 23
+   "openings": 25
   },
   {
    "name": "Wolters Kluwer",
@@ -396,7 +397,7 @@
    "name": "Swiggy",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 120
+   "openings": 123
   },
   {
    "name": "Upstox",
@@ -462,14 +463,13 @@
    "name": "Tekion",
    "ats": "ashby",
    "status": "ok",
-   "openings": 20
+   "openings": 19
   },
   {
    "name": "Leena AI",
    "ats": "workable",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 3
   },
   {
    "name": "Tiger Analytics",
@@ -482,13 +482,13 @@
    "name": "Sigmoid",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 44
+   "openings": 42
   },
   {
    "name": "Zeta Global",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 32
+   "openings": 31
   },
   {
    "name": "Shipsy",
@@ -530,13 +530,13 @@
    "name": "Redis",
    "ats": "ashby",
    "status": "ok",
-   "openings": 2
+   "openings": 1
   },
   {
    "name": "Pure Storage",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 63
+   "openings": 62
   },
   {
    "name": "Notion",
@@ -579,7 +579,7 @@
    "name": "Airwallex",
    "ats": "ashby",
    "status": "ok",
-   "openings": 15
+   "openings": 13
   },
   {
    "name": "Thoughtworks",
@@ -597,7 +597,7 @@
    "name": "Continental",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 15
+   "openings": 13
   },
   {
    "name": "Scale AI",
@@ -615,7 +615,7 @@
    "name": "Smartsheet",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 27
+   "openings": 28
   },
   {
    "name": "Wrike",
@@ -714,9 +714,8 @@
   {
    "name": "Target",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 38
   },
   {
    "name": "HP",
@@ -884,7 +883,7 @@
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 422"
+   "error": "HTTP 429"
   },
   {
    "name": "Lowe's",
