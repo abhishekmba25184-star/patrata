@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:18:22.762Z",
+ "updated": "2026-12-29T07:39:48.504Z",
  "sources": [
   {
    "name": "Groww",
@@ -11,7 +11,7 @@
    "name": "Razorpay",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 22
+   "openings": 24
   },
   {
    "name": "InMobi",
@@ -23,7 +23,7 @@
    "name": "Capco",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 117
+   "openings": 115
   },
   {
    "name": "Emergent",
@@ -113,7 +113,7 @@
    "name": "HackerRank",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 17
+   "openings": 16
   },
   {
    "name": "Coinbase",
@@ -149,7 +149,7 @@
    "name": "Agoda",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 3
+   "openings": 5
   },
   {
    "name": "Anthropic",
@@ -161,7 +161,7 @@
    "name": "Zscaler",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 71
+   "openings": 70
   },
   {
    "name": "Celonis",
@@ -184,15 +184,15 @@
   {
    "name": "CRED",
    "ats": "lever",
-   "status": "ok",
-   "openings": 14
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 404"
   },
   {
    "name": "Paytm",
    "ats": "lever",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 404"
+   "status": "ok",
+   "openings": 183
   },
   {
    "name": "Hevo Data",
@@ -247,7 +247,7 @@
    "name": "Sarvam AI",
    "ats": "ashby",
    "status": "ok",
-   "openings": 49
+   "openings": 47
   },
   {
    "name": "Perplexity",
@@ -361,7 +361,7 @@
    "name": "Avery Dennison",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 25
+   "openings": 26
   },
   {
    "name": "Wolters Kluwer",
@@ -397,7 +397,7 @@
    "name": "Swiggy",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 123
+   "openings": 118
   },
   {
    "name": "Upstox",
@@ -468,8 +468,9 @@
   {
    "name": "Leena AI",
    "ats": "workable",
-   "status": "ok",
-   "openings": 3
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Tiger Analytics",
@@ -506,7 +507,7 @@
    "name": "Zenoti",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 29
+   "openings": 30
   },
   {
    "name": "Datadog",
@@ -653,7 +654,7 @@
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 429"
+   "error": "HTTP 422"
   },
   {
    "name": "NVIDIA",
@@ -695,7 +696,7 @@
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 429"
+   "error": "HTTP 422"
   },
   {
    "name": "Intel",
@@ -883,7 +884,7 @@
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 429"
+   "error": "HTTP 422"
   },
   {
    "name": "Lowe's",
@@ -897,7 +898,7 @@
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 429"
+   "error": "HTTP 422"
   },
   {
    "name": "Mondelez",
@@ -911,7 +912,7 @@
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 429"
+   "error": "HTTP 422"
   },
   {
    "name": "Deutsche Bank",
