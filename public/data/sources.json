@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:39:48.504Z",
+ "updated": "2026-12-29T17:33:13.653Z",
  "sources": [
   {
    "name": "Groww",
@@ -11,7 +11,7 @@
    "name": "Razorpay",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 24
+   "openings": 23
   },
   {
    "name": "InMobi",
@@ -59,7 +59,7 @@
    "name": "MongoDB",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 86
+   "openings": 83
   },
   {
    "name": "Okta",
@@ -149,7 +149,7 @@
    "name": "Agoda",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 5
+   "openings": 4
   },
   {
    "name": "Anthropic",
@@ -161,7 +161,7 @@
    "name": "Zscaler",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 70
+   "openings": 71
   },
   {
    "name": "Celonis",
@@ -179,20 +179,19 @@
    "name": "Meesho",
    "ats": "lever",
    "status": "ok",
-   "openings": 63
+   "openings": 62
   },
   {
    "name": "CRED",
    "ats": "lever",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 404"
+   "status": "ok",
+   "openings": 11
   },
   {
    "name": "Paytm",
    "ats": "lever",
    "status": "ok",
-   "openings": 183
+   "openings": 184
   },
   {
    "name": "Hevo Data",
@@ -325,7 +324,7 @@
    "name": "Experian",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 40
+   "openings": 39
   },
   {
    "name": "IKEA",
@@ -343,7 +342,7 @@
    "name": "NielsenIQ",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 67
+   "openings": 68
   },
   {
    "name": "Equinix",
@@ -397,7 +396,7 @@
    "name": "Swiggy",
    "ats": "smartrecruiters",
    "status": "ok",
-   "openings": 118
+   "openings": 119
   },
   {
    "name": "Upstox",
@@ -457,7 +456,7 @@
    "name": "HighRadius",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 30
+   "openings": 28
   },
   {
    "name": "Tekion",
@@ -537,7 +536,7 @@
    "name": "Pure Storage",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 62
+   "openings": 61
   },
   {
    "name": "Notion",
@@ -616,7 +615,7 @@
    "name": "Smartsheet",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 28
+   "openings": 29
   },
   {
    "name": "Wrike",
@@ -641,7 +640,7 @@
    "name": "WPP",
    "ats": "greenhouse",
    "status": "ok",
-   "openings": 65
+   "openings": 66
   },
   {
    "name": "IDinsight",
@@ -654,28 +653,27 @@
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 422"
+   "error": "HTTP 429"
   },
   {
    "name": "NVIDIA",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 32,
+   "note": "kept from last run"
   },
   {
    "name": "Salesforce",
    "ats": "workday",
    "status": "ok",
-   "openings": 40,
-   "note": "kept from last run"
+   "openings": 40
   },
   {
    "name": "Adobe",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 36,
+   "note": "kept from last run"
   },
   {
    "name": "Adobe (students)",
@@ -687,106 +685,105 @@
   {
    "name": "Mastercard",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 34,
+   "note": "kept from last run"
   },
   {
    "name": "Dell",
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 422"
+   "error": "HTTP 429"
   },
   {
    "name": "Intel",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 34,
+   "note": "kept from last run"
   },
   {
    "name": "PwC",
    "ats": "workday",
-   "status": "ok",
-   "openings": 53,
-   "note": "kept from last run"
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Target",
    "ats": "workday",
    "status": "ok",
-   "openings": 38
+   "openings": 37,
+   "note": "kept from last run"
   },
   {
    "name": "HP",
    "ats": "workday",
-   "status": "ok",
-   "openings": 26,
-   "note": "kept from last run"
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Wells Fargo",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 34,
+   "note": "kept from last run"
   },
   {
    "name": "Boeing",
    "ats": "workday",
-   "status": "ok",
-   "openings": 7,
-   "note": "kept from last run"
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Novartis",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 30,
+   "note": "kept from last run"
   },
   {
    "name": "Workday",
    "ats": "workday",
    "status": "ok",
-   "openings": 10,
-   "note": "kept from last run"
+   "openings": 9
   },
   {
    "name": "Chevron",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 17,
+   "note": "kept from last run"
   },
   {
    "name": "AstraZeneca",
    "ats": "workday",
-   "status": "ok",
-   "openings": 18,
-   "note": "kept from last run"
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Applied Materials",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 24,
+   "note": "kept from last run"
   },
   {
    "name": "Micron",
    "ats": "workday",
    "status": "ok",
-   "openings": 103,
-   "note": "kept from last run"
+   "openings": 111
   },
   {
    "name": "Analog Devices",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 35,
+   "note": "kept from last run"
   },
   {
    "name": "NXP",
@@ -798,51 +795,50 @@
   {
    "name": "Philips",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 34,
+   "note": "kept from last run"
   },
   {
    "name": "GE HealthCare",
    "ats": "workday",
    "status": "ok",
-   "openings": 7,
-   "note": "kept from last run"
+   "openings": 7
   },
   {
    "name": "Baker Hughes",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 24,
+   "note": "kept from last run"
   },
   {
    "name": "State Street",
    "ats": "workday",
-   "status": "ok",
-   "openings": 26,
-   "note": "kept from last run"
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "BlackRock",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 36,
+   "note": "kept from last run"
   },
   {
    "name": "Nasdaq",
    "ats": "workday",
-   "status": "ok",
-   "openings": 1,
-   "note": "kept from last run"
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "LSEG",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 18,
+   "note": "kept from last run"
   },
   {
    "name": "CVS Health",
@@ -854,30 +850,30 @@
   {
    "name": "Autodesk",
    "ats": "workday",
-   "status": "skip",
-   "openings": 0,
-   "error": "HTTP 429"
+   "status": "ok",
+   "openings": 1,
+   "note": "kept from last run"
   },
   {
    "name": "Diageo",
    "ats": "workday",
-   "status": "ok",
-   "openings": 30,
-   "note": "kept from last run"
-  },
-  {
-   "name": "Abbott",
-   "ats": "workday",
    "status": "skip",
    "openings": 0,
    "error": "HTTP 429"
   },
   {
-   "name": "Marsh McLennan",
+   "name": "Abbott",
    "ats": "workday",
    "status": "ok",
-   "openings": 36,
+   "openings": 40,
    "note": "kept from last run"
+  },
+  {
+   "name": "Marsh McLennan",
+   "ats": "workday",
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Comcast",
@@ -889,23 +885,22 @@
   {
    "name": "Lowe's",
    "ats": "workday",
-   "status": "ok",
-   "openings": 36,
-   "note": "kept from last run"
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   },
   {
    "name": "Kenvue",
    "ats": "workday",
    "status": "skip",
    "openings": 0,
-   "error": "HTTP 422"
+   "error": "HTTP 429"
   },
   {
    "name": "Mondelez",
    "ats": "workday",
    "status": "ok",
-   "openings": 39,
-   "note": "kept from last run"
+   "openings": 40
   },
   {
    "name": "Genpact",
@@ -917,9 +912,9 @@
   {
    "name": "Deutsche Bank",
    "ats": "workday",
-   "status": "ok",
-   "openings": 29,
-   "note": "kept from last run"
+   "status": "skip",
+   "openings": 0,
+   "error": "HTTP 429"
   }
  ]
 }
